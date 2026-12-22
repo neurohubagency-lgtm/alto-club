@@ -34,9 +34,9 @@ a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
       <div style="display: flex; flex-direction: column; gap: 2px">
         <img src="alto-logo-dark.png" alt="ALTO networking club" style="height: 34px; width: auto; display: block; margin-bottom: 6px; align-self: flex-start">
         <div style="font-size: 13px; color: #5D6470; font-weight: 600">Алматы · понедельник, 21 декабря</div>
-        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 22px">Привет, Гульжанат</h1>
+        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 22px">Привет, {{first}}</h1>
       </div>
-      <a href="profile.html" aria-label="Профиль" style="width: 46px; height: 46px; border-radius: 50%; background: #E3EEEA; color: #1E5B4F; display: flex; align-items: center; justify-content: center; font-weight: 800">ГК</a>
+      <a href="profile.html" aria-label="Профиль" style="width: 46px; height: 46px; border-radius: 50%; background: #E3EEEA; color: #1E5B4F; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ini}}</a>
     </div>
 
     <a href="event.html" style="background: #1E5B4F; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; gap: 16px; align-items: center">
@@ -127,7 +127,12 @@ a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
 </template>
 <script type="text/x-dc">
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() {
+    const pr = (window.altoStore && altoStore.get('profile')) || {};
+    const name = (pr.name || '').trim() || 'Гульжанат Койгельдинова';
+    const parts = name.split(/\s+/).filter(Boolean);
+    return { first: parts[0], ini: parts.slice(0, 2).map((w) => w[0].toUpperCase()).join('') };
+  }
 }
 </script>
 <script src="alto.js"></script>

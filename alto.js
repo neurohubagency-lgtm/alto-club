@@ -11,6 +11,12 @@
   }
   window.DCLogic = DCLogic;
 
+  const PREFIX = 'alto-club:';
+  window.altoStore = {
+    get(k) { try { const v = localStorage.getItem(PREFIX + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  };
+
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
 
@@ -119,6 +125,15 @@
       Comp = new Function('DCLogic', script.textContent + '\n;return Component;')(DCLogic);
     }
     const inst = new Comp({});
+    const pageKey = 'page:' + (location.pathname.split('/').pop() || 'index.html');
+    const saved = window.altoStore.get(pageKey);
+    if (saved && inst.state) {
+      const merged = Object.assign({}, inst.state);
+      Object.keys(saved).forEach((k) => { if (k in merged) merged[k] = saved[k]; });
+      inst.state = merged;
+    }
+    const origSet = inst.setState.bind(inst);
+    inst.setState = (p) => { origSet(p); window.altoStore.set(pageKey, inst.state); };
     const holder = document.createElement('div');
     const render = () => {
       const vals = inst.renderVals() || {};

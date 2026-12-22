@@ -31,13 +31,21 @@ a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
 <div style="width: 390px; height: 1290px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
   <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; gap: 16px; align-items: center">
-      <div style="width: 84px; height: 84px; border-radius: 50%; background: #E3EEEA; color: #1E5B4F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; flex-shrink: 0">ГК</div>
+      <div style="width: 84px; height: 84px; border-radius: 50%; background: #E3EEEA; color: #1E5B4F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; flex-shrink: 0">{{ini}}</div>
       <div style="display: flex; flex-direction: column; gap: 4px">
-        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Гульжанат Койгельдинова</h1>
-        <span style="font-size: 13px; color: #5D6470">Алматы</span>
+        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">{{name}}</h1>
+        <span style="font-size: 13px; color: #5D6470">{{sub}}</span>
         <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; background: #1E5B4F; color: #FFFFFF">резидент</span></div>
       </div>
     </div>
+    <sc-if value="{{hasAbout}}" hint-placeholder-val="{{false}}">
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 800; color: #9A5A1C; text-transform: uppercase; letter-spacing: 0.06em">Чем могу помочь клубу</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5">{{useful}}</p>
+        <sc-if value="{{hasDiscount}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; font-weight: 700; color: #1E5B4F">Скидка резидентам: {{discount}}</span></sc-if>
+        <sc-if value="{{hasSocial}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: #5D6470">{{social}}</span></sc-if>
+      </div>
+    </sc-if>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
       <div style="background: #FFFFFF; border-radius: 14px; padding: 10px; text-align: center"><div style="font-weight: 800; font-size: 15px; color: #1E5B4F">10</div><div style="font-size: 11px; color: #5D6470">баллов</div></div>
       <div style="background: #FFFFFF; border-radius: 14px; padding: 10px; text-align: center"><div style="font-weight: 800; font-size: 15px">1</div><div style="font-size: 11px; color: #5D6470">встреча в декабре</div></div>
@@ -104,7 +112,15 @@ class Component extends DCLogic {
     const low = this.props.lowActivity ?? true;
     const visited = low ? 1 : 6;
     const bars = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ({ c: i < visited ? '#1E5B4F' : '#E4DFD6' }));
-    return { low, high: !low, bars, actText: 'были на ' + visited + ' из 10 встреч' };
+    const pr = (window.altoStore && altoStore.get('profile')) || {};
+    const name = (pr.name || '').trim() || 'Гульжанат Койгельдинова';
+    const ini = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+    const sphere = pr.sphere === 'Своё' ? (pr.other || '').trim() : (pr.sphere || '');
+    const sub = [sphere, pr.city || 'Алматы'].filter(Boolean).join(' · ');
+    const useful = (pr.useful || '').trim();
+    return { low, high: !low, bars, actText: 'были на ' + visited + ' из 10 встреч',
+      name, ini, sub, useful, hasAbout: !!useful, discount: (pr.discount || '').trim(), hasDiscount: !!(pr.discount || '').trim(),
+      social: (pr.social || '').trim(), hasSocial: !!(pr.social || '').trim() };
   }
 }
 </script>
