@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · рандом-кофе</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button{font-family:inherit}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 920px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <a href="home.html" aria-label="Назад" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; color: #16181D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px">Рандом-кофе</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5D6470">Раз в месяц знакомим вас с резидентом из вашего города, с которым вы ещё не пересекались. Встреча на час, место выбираете сами.</p>
+
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 14px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 800">Участвую в январе</span><span style="font-size: 13px; color: #5D6470">{{joinedText}}</span></div>
+      <button onClick="{{toggle}}" role="switch" aria-checked="{{on}}" aria-label="Участвую в рандом-кофе" style="width: 56px; height: 34px; border-radius: 17px; border: 0; background: {{trackBg}}; position: relative; cursor: pointer; flex-shrink: 0; padding: 0">
+        <span style="position: absolute; top: 4px; left: {{knobLeft}}; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)"></span>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 28px; height: 28px; border-radius: 50%; background: #16181D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0">1</span><span style="font-size: 14px; line-height: 1.45; padding-top: 4px">До конца месяца отмечаете, что участвуете</span></div>
+      <div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 28px; height: 28px; border-radius: 50%; background: #16181D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0">2</span><span style="font-size: 14px; line-height: 1.45; padding-top: 4px">1 числа система делит участников города на пары и тройки, без повторов</span></div>
+      <div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 28px; height: 28px; border-radius: 50%; background: #16181D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0">3</span><span style="font-size: 14px; line-height: 1.45; padding-top: 4px">Приходит уведомление и открывается общий чат</span></div>
+    </div>
+
+    <h2 style="margin: 8px 0 0; font-family: Unbounded, sans-serif; font-size: 17px; font-weight: 600">Ваша пара в декабре</h2>
+    <div style="background: #FBEFE3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; color: #9A5A1C; display: flex; align-items: center; justify-content: center; font-weight: 800">ВН</div>
+        <div style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-weight: 800; font-size: 15px">Виктория Новичкова</span><span style="font-size: 13px; color: #5D6470">Резидент Alto · ДР 4 января</span></div>
+      </div>
+      <div style="font-size: 13px; color: #3A3F48; line-height: 1.45">Вы ещё не встречались, а профиль Виктории пока пустой. Отличный повод узнать друг о друге за кофе.</div>
+      <a href="chatroom.html" style="height: 46px; border-radius: 12px; background: #16181D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">Открыть общий чат</a>
+    </div>
+  </div>
+  <nav aria-label="Нижнее меню" style="display: flex; justify-content: space-around; align-items: flex-start; height: 82px; padding: 8px 4px 0; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+  <a href="home.html" aria-current="page" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1E5B4F"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Главная</a>
+  <a href="schedule.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Расписание</a>
+  <a href="residents.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Резиденты</a>
+  <a href="chats.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span aria-label="4 непрочитанных" style="position: absolute; top: -4px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B4531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></span>Чат</a>
+  <a href="profile.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Профиль</a>
+  </nav>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: false }; }
+  renderVals() {
+    const on = this.state.on;
+    return {
+      on, trackBg: on ? '#1E5B4F' : '#C9C3B8', knobLeft: on ? '26px' : '4px',
+      joinedText: on ? 'Вы в списке. В Алматы уже 43 участника' : 'В Алматы уже 42 участника',
+      toggle: () => this.setState({ on: !on })
+    };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

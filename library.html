@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · библиотека записей</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button{font-family:inherit}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 1090px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+    <a href="profile.html" aria-label="Назад в профиль" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; color: #16181D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px">Записи и материалы</h1>
+
+    <div style="background: #16181D; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+      <div style="aspect-ratio: 16 / 9; background: #23262D; display: flex; align-items: center; justify-content: center; position: relative">
+        <sc-if value="{{playing}}" hint-placeholder-val="{{false}}">
+          <div style="position: absolute; left: 14px; right: 14px; bottom: 14px; height: 4px; border-radius: 2px; background: #3A3F48"><span style="display: block; width: 18%; height: 4px; border-radius: 2px; background: #9FD3C3"></span></div>
+        </sc-if>
+        <button onClick="{{play}}" aria-label="{{playLabel}}" style="width: 64px; height: 64px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <sc-if value="{{paused}}" hint-placeholder-val="{{true}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#16181D" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></sc-if>
+          <sc-if value="{{playing}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#16181D" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></sc-if>
+        </button>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; color: #FFFFFF">
+        <span style="font-size: 15px; font-weight: 800">{{cur.title}}</span>
+        <span style="font-size: 13px; color: #C9CED6">{{cur.meta}}</span>
+      </div>
+    </div>
+    <div style="font-size: 12px; color: #5D6470">Доступно только резидентам. Сейчас записи лежат на Google Drive, в приложении будут открываться по ссылке.</div>
+
+    <sc-for list="{{items}}" as="v" hint-placeholder-count="5">
+      <button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="background: #FFFFFF; border: 2px solid {{v.ring}}; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; color: #16181D">
+        <span style="width: 48px; height: 48px; border-radius: 12px; background: {{v.bg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{v.fg}}" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 14px; font-weight: 800; line-height: 1.3">{{v.title}}</span><span style="font-size: 12px; color: #5D6470">{{v.meta}}</span></span>
+      </button>
+    </sc-for>
+  </div>
+  <nav aria-label="Нижнее меню" style="display: flex; justify-content: space-around; align-items: flex-start; height: 82px; padding: 8px 4px 0; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+  <a href="home.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Главная</a>
+  <a href="schedule.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Расписание</a>
+  <a href="residents.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Резиденты</a>
+  <a href="chats.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span aria-label="4 непрочитанных" style="position: absolute; top: -4px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B4531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></span>Чат</a>
+  <a href="profile.html" aria-current="page" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1E5B4F"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Профиль</a>
+  </nav>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0, playing: false }; }
+  renderVals() {
+    const list = [
+      ['Встреча с Нателлой Крапивиной, BE WOMAN', 'Запись эфира · 9 декабря'],
+      ['«Тихое влияние»: презентация Нателлы', 'PDF, 113 страниц · 9 декабря'],
+      ['Личная стратегия лидера: материалы', 'Элина Оруджева, Кирилл Краснов · 15 декабря'],
+      ['Future of Jobs Report 2027 и выжимка', 'От Асем Болатжан · 16 декабря'],
+      ['Итоги октября и ноября 2026', 'Отчёт команды ALTO · 1 декабря']
+    ];
+    const s = this.state;
+    const items = list.map((v, i) => ({
+      title: v[0], meta: v[1], on: i === s.sel,
+      ring: i === s.sel ? '#1E5B4F' : '#FFFFFF', bg: i === s.sel ? '#1E5B4F' : '#E3EEEA', fg: i === s.sel ? '#FFFFFF' : '#1E5B4F',
+      pick: () => this.setState({ sel: i, playing: true })
+    }));
+    return {
+      items, playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Пауза' : 'Смотреть',
+      cur: { title: list[s.sel][0], meta: list[s.sel][1] },
+      play: () => this.setState({ playing: !s.playing })
+    };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · приветствие в клубе</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; background: #16181D; font-family: Manrope, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; padding: 52px 24px 32px; gap: 22px; position: relative; overflow: hidden">
+  <svg width="420" height="420" viewBox="0 0 420 420" aria-hidden="true" style="position: absolute; right: -150px; top: 40px; opacity: 0.5"><circle cx="210" cy="210" r="200" fill="none" stroke="#2E7564" stroke-width="1.5"/><circle cx="210" cy="210" r="150" fill="none" stroke="#2E7564" stroke-width="1.5"/><circle cx="210" cy="210" r="100" fill="none" stroke="#2E7564" stroke-width="1.5"/><circle cx="210" cy="210" r="50" fill="#1E5B4F"/></svg>
+  <a href="index.html" aria-label="Назад" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; position: relative"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <img src="alto-logo-light.png" alt="ALTO networking club" style="height: 64px; width: auto; display: block; position: relative; align-self: flex-start">
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px; position: relative">
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.18">Гульжанат, вы в клубе</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #C9CED6">Здесь предприниматели и лидеры из Алматы, Астаны и Дубая. Чтобы вас нашли нужные люди, расскажите о себе: чем занимаетесь и чем можете помочь.</p>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #9FD3C3">Это займёт пять минут. Без профайла каталог и встречи закрыты.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; position: relative">
+    <div style="display: flex; gap: 6px" aria-label="Шаг 1 из 2"><span style="height: 4px; flex: 1; border-radius: 4px; background: #FFFFFF"></span><span style="height: 4px; flex: 1; border-radius: 4px; background: #3A3F48"></span></div>
+    <a href="profileform.html" style="height: 54px; border-radius: 16px; background: #FFFFFF; color: #16181D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">Заполнить профайл</a>
+  </div>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

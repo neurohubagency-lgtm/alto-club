@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · каталог резидентов</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button,input{font-family:inherit}
+input:focus{outline:2px solid #1E5B4F;outline-offset:1px}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 1420px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px">Резиденты</h1>
+      <span style="font-size: 14px; font-weight: 700; color: #5D6470">{{countText}}</span>
+    </div>
+    <label style="position: relative; display: block">
+      <span style="position: absolute; left: 14px; top: 14px; display: flex" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5D6470" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></span>
+      <input value="{{q}}" onChange="{{setQ}}" aria-label="Поиск по имени" placeholder="Поиск по имени" style="width: 100%; height: 48px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 0 14px 0 44px; font-size: 15px; color: #16181D">
+    </label>
+    <div role="group" aria-label="Город" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+      <sc-for list="{{cities}}" as="c" hint-placeholder-count="4">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 99px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <div role="group" aria-label="Сфера" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+      <sc-for list="{{spheres}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="6">
+      <a href="resident.html" style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center; color: #16181D; border: 1px solid {{p.border}}">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; overflow: hidden">{{p.ini}}<sc-if value="{{p.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{p.photo}}" alt="" style="width: 52px; height: 52px; object-fit: cover; display: block"></sc-if></div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+          <span style="font-size: 15px; font-weight: 800">{{p.name}}</span>
+          <span style="font-size: 13px; color: #5D6470">{{p.sub}}</span>
+          <span style="font-size: 12px; color: {{p.tagColor}}; font-style: {{p.tagStyle}}; font-weight: {{p.tagW}}">{{p.tags}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0">
+          <sc-if value="{{p.pinned}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; background: {{p.badgeBg}}; color: {{p.badgeFg}}">{{p.badge}}</span>
+          </sc-if>
+          <span aria-label="{{p.pts}} баллов" style="display: flex; align-items: baseline; gap: 3px; color: #1E5B4F"><span style="font-size: 17px; font-weight: 800">{{p.pts}}</span><span style="font-size: 11px; font-weight: 700">балл.</span></span>
+        </div>
+      </a>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+      <div style="text-align: center; padding: 30px 10px; font-size: 14px; color: #5D6470">Никого не нашли. У большинства резидентов сфера и город пока не заполнены.</div>
+    </sc-if>
+  </div>
+  <nav aria-label="Нижнее меню" style="display: flex; justify-content: space-around; align-items: flex-start; height: 82px; padding: 8px 4px 0; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+  <a href="home.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Главная</a>
+  <a href="schedule.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Расписание</a>
+  <a href="residents.html" aria-current="page" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1E5B4F"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Резиденты</a>
+  <a href="chats.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span aria-label="4 непрочитанных" style="position: absolute; top: -4px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B4531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></span>Чат</a>
+  <a href="profile.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Профиль</a>
+  </nav>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: '', city: 'Все города', sphere: 'Все сферы' }; }
+  renderVals() {
+    const s = this.state;
+    const all = [
+      ['Айнур Ахметова', '3 января', 13, 'Президент клуба · Рестораны · Алматы', 'хозяйка ресторана Laureate', 'Алматы', 'Рестораны', 'президент', 'data:image/jpeg;base64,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'],
+      ['Виктория Новичкова', '4 января', 14],
+      ['Жания Курманова', '12 января', 22],
+      ['Айгуль Дуйсенова', '17 января', 27],
+      ['Чинара Бугимбаева', '20 января', 30],
+      ['Гаухар Каппарова', '31 января', 41],
+      ['Шолпан Наимбекова', '20 февраля', 61],
+      ['Карашаш Джузеева', '26 марта', 95],
+      ['Айгуль Калдыбаева', '14 апреля', 114],
+      ['Альмира Длимбетова', '19 апреля', 119]
+    ];
+    const points = {"Айнур Ахметова": 240, "Виктория Новичкова": 130, "Жания Курманова": 90, "Айгуль Дуйсенова": 70, "Чинара Бугимбаева": 110, "Гаухар Каппарова": 60, "Шолпан Наимбекова": 150, "Карашаш Джузеева": 40, "Айгуль Калдыбаева": 80, "Альмира Длимбетова": 100};
+    const tints = [['#E3EEEA', '#1E5B4F'], ['#FBEFE3', '#9A5A1C'], ['#EAE6F7', '#4B3C8C'], ['#E7EEF7', '#2D4E7A']];
+    const q = s.q.trim().toLowerCase();
+    const people = all.filter((p) => (s.city === 'Все города' || p[5] === s.city) && (s.sphere === 'Все сферы' || p[6] === s.sphere) && (!q || p[0].toLowerCase().includes(q)))
+      .map((p, i) => ({
+        name: p[0], pts: points[p[0]] || 0, sub: p[3] || 'День рождения ' + p[1], tags: p[4] || 'сфера и город пока не указаны', tagOk: !!p[4],
+        pinned: !!p[7] || p[2] <= 14, badge: p[7] || 'скоро ДР',
+        badgeBg: p[7] ? '#16181D' : '#FBEFE3', badgeFg: p[7] ? '#FFFFFF' : '#9A5A1C',
+        tagColor: p[4] ? '#1E5B4F' : '#5D6470', tagStyle: p[4] ? 'normal' : 'italic', tagW: p[4] ? '700' : '400',
+        ini: p[8] ? '' : p[0].split(' ').map((w) => w[0]).join(''),
+        bg: tints[i % 4][0], photo: p[8] || '', hasPhoto: !!p[8], fg: tints[i % 4][1],
+        border: p[7] ? '#16181D' : (p[2] <= 14 ? '#9A5A1C' : '#FFFFFF')
+      }));
+    const chip = (key, label) => {
+      const on = s[key] === label;
+      return { label, on, bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', border: on ? '#16181D' : '#D9D3C8', pick: () => this.setState({ [key]: label }) };
+    };
+    const cities = ['Все города', 'Алматы', 'Астана', 'Дубай'].map((l) => chip('city', l));
+    const spheres = ['Все сферы', 'Маркетинг', 'Финансы', 'IT', 'Строительство', 'Логистика', 'Рестораны', 'Образование'].map((l) => chip('sphere', l));
+    const filtered = s.city !== 'Все города' || s.sphere !== 'Все сферы' || q;
+    return {
+      q: s.q, cities, spheres, people, empty: people.length === 0,
+      countText: filtered ? 'найдено ' + people.length : '10 из 62',
+      setQ: (e) => this.setState({ q: e.target.value })
+    };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

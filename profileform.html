@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · профайл резидента</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button,input,select,textarea{font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #1E5B4F;outline-offset:1px}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 1130px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <a href="onboarding.html" aria-label="Назад" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; color: #16181D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <div style="font-size: 13px; color: #5D6470; font-weight: 600">Шаг 2 из 2</div>
+    </div>
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 23px; line-height: 1.2">Ваш профайл</h1>
+
+    <div style="display: flex; align-items: center; gap: 14px">
+      <div data-picture-slot style="width: 84px; height: 84px; border-radius: 50%; background: #E3EEEA; color: #1E5B4F; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">Фото</div>
+      <div style="font-size: 13px; line-height: 1.45; color: #5D6470">Лицо крупно, без очков и групповых снимков. Так вас узнают на встрече.</div>
+    </div>
+
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Имя и фамилия *
+      <input value="{{name}}" onChange="{{setName}}" placeholder="Имя Фамилия" style="height: 50px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 0 14px; font-size: 15px; font-weight: 500; color: #16181D">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Город *
+      <select value="{{city}}" onChange="{{setCity}}" style="height: 50px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 0 12px; font-size: 15px; font-weight: 500; color: #16181D">
+        <option value="">Выберите город</option>
+        <option value="Алматы">Алматы</option>
+        <option value="Астана">Астана</option>
+        <option value="Дубай">Дубай</option>
+      </select>
+    </label>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 700">Сфера *</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{spheres}}" as="s" hint-placeholder-count="7">
+          <button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{isOther}}" hint-placeholder-val="{{false}}">
+        <input value="{{other}}" onChange="{{setOther}}" aria-label="Своя сфера" placeholder="Напишите свою сферу" style="height: 48px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #16181D">
+      </sc-if>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Чем могу быть полезен *
+      <textarea value="{{useful}}" onChange="{{setUseful}}" maxlength="300" placeholder="Например: помогу выстроить отдел продаж, есть контакты поставщиков в Китае" style="height: 104px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 12px 14px; font-size: 15px; font-weight: 500; line-height: 1.4; color: #16181D; resize: none"></textarea>
+      <span style="align-self: flex-end; font-size: 12px; font-weight: 500; color: #5D6470">{{count}} / 300</span>
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Instagram или другая соцсеть
+      <input placeholder="@username" style="height: 50px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 0 14px; font-size: 15px; font-weight: 500; color: #16181D">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Скидка для резидентов
+      <input placeholder="Например: 15% на первый заказ" style="height: 50px; border-radius: 14px; border: 1px solid #D9D3C8; background: #FFFFFF; padding: 0 14px; font-size: 15px; font-weight: 500; color: #16181D">
+    </label>
+  </div>
+  <div style="padding: 14px 20px 26px; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+    <sc-if value="{{ready}}" hint-placeholder-val="{{false}}">
+      <a href="home.html" style="height: 52px; border-radius: 14px; background: #1E5B4F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">Сохранить и войти</a>
+    </sc-if>
+    <sc-if value="{{notReady}}" hint-placeholder-val="{{true}}">
+      <button disabled style="width: 100%; height: 52px; border: 0; border-radius: 14px; background: #D9D3C8; color: #5D6470; font-size: 15px; font-weight: 700">Сохранить и войти</button>
+      <div style="margin-top: 8px; text-align: center; font-size: 12px; color: #5D6470">{{left}}</div>
+    </sc-if>
+  </div>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { name: '', city: '', sphere: '', other: '', useful: '' }; }
+  renderVals() {
+    const s = this.state;
+    const list = ['Маркетинг', 'Финансы', 'IT', 'Ресторанный бизнес', 'Строительство', 'Образование', 'Своё'];
+    const spheres = list.map((label) => {
+      const on = s.sphere === label;
+      return { label, on, bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', border: on ? '#16181D' : '#D9D3C8', pick: () => this.setState({ sphere: label }) };
+    });
+    const sphereOk = s.sphere && (s.sphere !== 'Своё' || s.other.trim());
+    const missing = [];
+    if (s.name.trim().length < 3) missing.push('имя');
+    if (!s.city) missing.push('город');
+    if (!sphereOk) missing.push('сферу');
+    if (s.useful.trim().length < 10) missing.push('чем полезны');
+    const ready = missing.length === 0;
+    return {
+      name: s.name, city: s.city, other: s.other, useful: s.useful, count: s.useful.length,
+      spheres, isOther: s.sphere === 'Своё', ready, notReady: !ready,
+      left: 'Осталось заполнить: ' + missing.join(', '),
+      setName: (e) => this.setState({ name: e.target.value }),
+      setCity: (e) => this.setState({ city: e.target.value }),
+      setOther: (e) => this.setState({ other: e.target.value }),
+      setUseful: (e) => this.setState({ useful: e.target.value.slice(0, 300) })
+    };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

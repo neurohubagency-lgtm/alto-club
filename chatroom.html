@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · чат десятки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button,input{font-family:inherit}
+input:focus{outline:2px solid #1E5B4F;outline-offset:1px}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; background: #EFEBE4; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column; position: relative">
+  <div style="background: #FFFFFF; padding: 48px 8px 10px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #E4DFD6; flex-shrink: 0">
+    <a href="chats.html" aria-label="Назад к чатам" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #16181D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="width: 40px; height: 40px; border-radius: 12px; background: #E3EEEA; color: #1E5B4F; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">Д4</div>
+    <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800">Десятка №4</span><span style="font-size: 12px; color: #5D6470">10 участников · лидер Ерлан</span></div>
+    <button onClick="{{toggleMenu}}" aria-label="Действия" aria-expanded="{{menu}}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #16181D; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  </div>
+  <sc-if value="{{menu}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; right: 12px; top: 100px; z-index: 2; background: #FFFFFF; border-radius: 14px; box-shadow: 0 8px 24px rgba(22,24,29,0.16); padding: 6px; display: flex; flex-direction: column; min-width: 220px">
+      <button onClick="{{report}}" style="height: 44px; border: 0; background: transparent; text-align: left; padding: 0 12px; font-size: 14px; font-weight: 600; cursor: pointer; color: #16181D">Пожаловаться на сообщение</button>
+      <button onClick="{{report}}" style="height: 44px; border: 0; background: transparent; text-align: left; padding: 0 12px; font-size: 14px; font-weight: 600; cursor: pointer; color: #B4531F">Заблокировать пользователя</button>
+      <button onClick="{{toggleMenu}}" style="height: 44px; border: 0; background: transparent; text-align: left; padding: 0 12px; font-size: 14px; font-weight: 600; cursor: pointer; color: #16181D">Выключить уведомления</button>
+    </div>
+  </sc-if>
+
+  <div style="background: #FBEFE3; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-shrink: 0">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5A1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 4 3H6l4-3zM12 13v8"/></svg>
+    <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 11px; font-weight: 800; color: #9A5A1C">Закреплено</span><span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Стратсессия 27.12 в 10:00, офис Alto. Возьмите цифры за год</span></div>
+  </div>
+
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px">
+    <div style="align-self: center; font-size: 12px; color: #5D6470; font-weight: 700; padding: 4px 10px; background: #E4DFD6; border-radius: 99px">Сегодня</div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+      <div style="align-self: {{m.align}}; max-width: 80%; background: {{m.bg}}; color: {{m.fg}}; border-radius: 16px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px">
+        <sc-if value="{{m.showAuthor}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; font-weight: 800; color: {{m.authorColor}}">{{m.author}}</span></sc-if>
+        <sc-if value="{{m.hasReply}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; padding: 4px 8px; border-left: 3px solid #1E5B4F; background: #F2F6F4; border-radius: 6px; color: #3A3F48">{{m.reply}}</span></sc-if>
+        <sc-if value="{{m.isVoice}}" hint-placeholder-val="{{false}}">
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #1E5B4F; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><svg width="120" height="22" viewBox="0 0 120 22" aria-hidden="true"><g fill="#9FB8AF"><rect x="0" y="8" width="3" height="6" rx="1.5"/><rect x="6" y="4" width="3" height="14" rx="1.5"/><rect x="12" y="7" width="3" height="8" rx="1.5"/><rect x="18" y="2" width="3" height="18" rx="1.5"/><rect x="24" y="6" width="3" height="10" rx="1.5"/><rect x="30" y="9" width="3" height="4" rx="1.5"/><rect x="36" y="5" width="3" height="12" rx="1.5"/><rect x="42" y="3" width="3" height="16" rx="1.5"/><rect x="48" y="7" width="3" height="8" rx="1.5"/><rect x="54" y="9" width="3" height="4" rx="1.5"/><rect x="60" y="5" width="3" height="12" rx="1.5"/><rect x="66" y="8" width="3" height="6" rx="1.5"/><rect x="72" y="4" width="3" height="14" rx="1.5"/><rect x="78" y="7" width="3" height="8" rx="1.5"/><rect x="84" y="9" width="3" height="4" rx="1.5"/><rect x="90" y="6" width="3" height="10" rx="1.5"/><rect x="96" y="8" width="3" height="6" rx="1.5"/></g></svg><span style="font-size: 12px; color: #5D6470">0:34</span></span>
+        </sc-if>
+        <sc-if value="{{m.isText}}" hint-placeholder-val="{{true}}"><span style="font-size: 14px; line-height: 1.45">{{m.text}}</span></sc-if>
+        <span style="align-self: flex-end; font-size: 11px; color: {{m.timeColor}}">{{m.time}}</span>
+      </div>
+    </sc-for>
+    <sc-if value="{{reported}}" hint-placeholder-val="{{false}}">
+      <div style="align-self: center; font-size: 12px; color: #5D6470; padding: 6px 12px; background: #FFFFFF; border-radius: 10px">Жалоба отправлена модератору</div>
+    </sc-if>
+  </div>
+
+  <div style="background: #FFFFFF; padding: 10px 12px 24px; display: flex; gap: 8px; align-items: center; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+    <button aria-label="Прикрепить фото" style="width: 44px; height: 44px; border: 0; background: transparent; color: #5D6470; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></button>
+    <input value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{onKey}}" aria-label="Сообщение" placeholder="Сообщение" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #D9D3C8; background: #F5F2EC; padding: 0 16px; font-size: 15px; color: #16181D; min-width: 0">
+    <button onClick="{{send}}" aria-label="{{sendLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1E5B4F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0">
+      <sc-if value="{{hasDraft}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></sc-if>
+      <sc-if value="{{noDraft}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></sc-if>
+    </button>
+  </div>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      draft: '', menu: false, reported: false,
+      msgs: [
+        { a: 'Ерлан Тулегенов', t: 'Ребята, скинул повестку на воскресенье. Каждому по 10 минут на свой год', time: '12:31' },
+        { a: 'Мадина Омарова', t: 'Я смогу только к 10:30, начинайте без меня', time: '12:35' },
+        { a: 'Ерлан Тулегенов', voice: true, time: '12:38' },
+        { a: 'Данияр Нурланов', t: 'Принял. Кто-то знает хорошего бухгалтера на аутсорс?', time: '12:40' },
+        { a: 'me', t: 'Жанна Бекова из клуба, у неё скидка резидентам', reply: 'Данияр: Кто-то знает хорошего бухгалтера?', time: '12:42' }
+      ]
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const colors = { 'Ерлан Тулегенов': '#2D4E7A', 'Мадина Омарова': '#1E5B4F', 'Данияр Нурланов': '#9A5A1C' };
+    const msgs = s.msgs.map((m) => {
+      const me = m.a === 'me';
+      return {
+        align: me ? 'flex-end' : 'flex-start', bg: me ? '#1E5B4F' : '#FFFFFF', fg: me ? '#FFFFFF' : '#16181D',
+        timeColor: me ? '#CFE3DC' : '#5D6470', showAuthor: !me, author: m.a, authorColor: colors[m.a] || '#1E5B4F',
+        hasReply: !!m.reply, reply: m.reply || '', isVoice: !!m.voice, isText: !m.voice, text: m.t || '', time: m.time
+      };
+    });
+    const send = () => {
+      const t = s.draft.trim();
+      if (!t) return;
+      this.setState({ draft: '', msgs: s.msgs.concat([{ a: 'me', t, time: 'сейчас' }]) });
+    };
+    return {
+      msgs, draft: s.draft, menu: s.menu, reported: s.reported,
+      hasDraft: !!s.draft.trim(), noDraft: !s.draft.trim(), sendLabel: s.draft.trim() ? 'Отправить' : 'Записать голосовое',
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') send(); },
+      send,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      report: () => this.setState({ menu: false, reported: true })
+    };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

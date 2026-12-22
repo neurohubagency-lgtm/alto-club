@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · мастер недели</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+textarea{font-family:inherit}
+textarea:focus{outline:2px solid #1E5B4F;outline-offset:1px}
+button{font-family:inherit}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 1420px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column">
+    <div style="position: relative; height: 330px; background: #E9E7E3 url(ainur-akhmetova-wide.jpg) center top / cover">
+      <a href="home.html" aria-label="Назад на главную" style="position: absolute; left: 12px; top: 48px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; color: #16181D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <span style="position: absolute; left: 20px; bottom: 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 10px; border-radius: 8px; background: #16181D; color: #FFFFFF">Мастер недели · 21–27 декабря</span>
+    </div>
+
+    <div style="padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px">Айнур Ахметова</h1>
+        <span style="font-size: 14px; color: #5D6470">Президент клуба Alto · ресторатор, хозяйка Laureate</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A3F48">Каждую неделю один резидент ведёт рубрику: рассказывает о себе, о своём бизнесе и о том, чем может быть полезен клубу. В конце недели отвечает на ваши вопросы.</p>
+
+      <h2 style="margin: 6px 0 0; font-family: Unbounded, sans-serif; font-size: 16px; font-weight: 600">План недели</h2>
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; border: 1px solid {{d.border}}">
+          <div style="width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center"><span style="font-size: 18px; font-weight: 800">{{d.date}}</span><span style="font-size: 11px; color: #5D6470">{{d.wd}}</span></div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 15px; font-weight: 800">{{d.title}}</span>
+            <span style="font-size: 13px; line-height: 1.45; color: {{d.fg}}; font-style: {{d.fs}}">{{d.text}}</span>
+            <span style="font-size: 12px; font-weight: 700; color: {{d.stColor}}">{{d.status}}</span>
+          </div>
+        </div>
+      </sc-for>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 800; color: #9A5A1C; text-transform: uppercase; letter-spacing: 0.06em">Вопрос мастеру</span>
+        <sc-if value="{{notAsked}}" hint-placeholder-val="{{true}}">
+          <textarea value="{{q}}" onChange="{{setQ}}" aria-label="Ваш вопрос Айнур" placeholder="Например: с чего начинали Laureate и что бы сделали иначе?" rows="3" style="width: 100%; border-radius: 14px; border: 1px solid #D9D3C8; padding: 12px 14px; font-size: 15px; resize: none; color: #16181D; background: #FFFFFF"></textarea>
+          <button onClick="{{ask}}" aria-disabled="{{empty}}" style="height: 48px; border: 0; border-radius: 14px; background: {{askBg}}; color: {{askFg}}; font-size: 15px; font-weight: 700; cursor: pointer">Задать вопрос</button>
+        </sc-if>
+        <sc-if value="{{asked}}" hint-placeholder-val="{{false}}">
+          <div style="background: #E3EEEA; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; color: #1E5B4F">Вопрос отправлен. Айнур ответит в воскресенье, 27 декабря, ответ придёт уведомлением.</div>
+        </sc-if>
+        <span style="font-size: 12px; color: #5D6470">Уже задали 7 вопросов</span>
+      </div>
+
+      <div style="background: #16181D; color: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 800; color: #E8C9A6; text-transform: uppercase; letter-spacing: 0.06em">Следующие мастера</span>
+        <sc-for list="{{queue}}" as="m" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="font-weight: 700">{{m.name}}</span><span style="color: #B9BEC7">{{m.dates}}</span></div>
+        </sc-for>
+        <div style="font-size: 13px; color: #B9BEC7; line-height: 1.45">Мастер недели получает +30 баллов и попадает в рассылку клуба.</div>
+        <button onClick="{{apply}}" style="height: 48px; border-radius: 14px; border: 0; background: {{applyBg}}; color: #16181D; font-size: 15px; font-weight: 700; cursor: pointer">{{applyLabel}}</button>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Нижнее меню" style="display: flex; justify-content: space-around; align-items: flex-start; height: 82px; padding: 8px 4px 0; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+  <a href="home.html" aria-current="page" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1E5B4F"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Главная</a>
+  <a href="schedule.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Расписание</a>
+  <a href="residents.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Резиденты</a>
+  <a href="chats.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span aria-label="4 непрочитанных" style="position: absolute; top: -4px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B4531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></span>Чат</a>
+  <a href="profile.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Профиль</a>
+  </nav>
+
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: '', asked: false, applied: false }; }
+  renderVals() {
+    const s = this.state;
+    const days = [
+      ['21', 'пн', 'Знакомство', 'Кто я, откуда пришла в ресторанный бизнес и как стала президентом клуба Alto.', 'вышло сегодня', true],
+      ['23', 'ср', 'Мой бизнес', 'Ресторан Laureate: история, команда, цифры, ошибки и находки.', 'выйдет в среду', false],
+      ['25', 'пт', 'Чем могу помочь клубу', 'Опыт, контакты и скидка резидентам 20% в Laureate.', 'выйдет в пятницу', false],
+      ['27', 'вс', 'Ответы на вопросы', 'Айнур отвечает на вопросы резидентов, видео или текстом.', 'в воскресенье', false]
+    ].map((d) => ({
+      date: d[0], wd: d[1], title: d[2], text: d[3], status: d[4],
+      border: d[5] ? '#1E5B4F' : '#FFFFFF', fg: d[5] ? '#3A3F48' : '#5D6470', fs: d[5] ? 'normal' : 'normal',
+      stColor: d[5] ? '#1E5B4F' : '#9A5A1C'
+    }));
+    const queue = [
+      ['Виктория Новичкова', '28 дек – 3 янв'],
+      ['Жания Курманова', '4–10 янв'],
+      ['Чинара Бугимбаева', '11–17 янв']
+    ].map((m) => ({ name: m[0], dates: m[1] }));
+    const empty = !s.q.trim();
+    return {
+      days, queue, q: s.q, asked: s.asked, notAsked: !s.asked, empty,
+      askBg: empty ? '#DDD6CA' : '#1E5B4F', askFg: empty ? '#6B6458' : '#FFFFFF',
+      setQ: (e) => this.setState({ q: e.target.value }),
+      ask: () => { if (!empty) this.setState({ asked: true }); },
+      applyBg: s.applied ? '#B9D8CF' : '#FFFFFF',
+      applyLabel: s.applied ? 'Заявка принята, свяжемся с вами' : 'Хочу стать мастером недели',
+      apply: () => this.setState({ applied: true })
+    };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

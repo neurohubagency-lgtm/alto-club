@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · чаты</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button{font-family:inherit}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 16px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px">Чаты</h1>
+    <div role="group" aria-label="Тип чатов" style="display: flex; gap: 8px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 38px; padding: 0 14px; border-radius: 99px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 4px 0">
+      <sc-for list="{{chats}}" as="c" hint-placeholder-count="7">
+        <a href="chatroom.html" style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; color: #16181D">
+          <div style="width: 46px; height: 46px; border-radius: {{c.radius}}; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0">{{c.ini}}<sc-if value="{{c.logo}}" hint-placeholder-val="{{false}}"><img src="{{c.logoSrc}}" alt="" style="width: 42px; height: 42px; display: block"></sc-if></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</span><span style="font-size: 12px; color: #5D6470; flex-shrink: 0">{{c.time}}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 13px; color: #5D6470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.last}}</span>
+              <sc-if value="{{c.hasUnread}}" hint-placeholder-val="{{false}}"><span style="min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #1E5B4F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{c.unread}}</span></sc-if>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; color: #5D6470; line-height: 1.45; text-align: center; padding: 0 10px">В городской чат, чат десятки и чат потока система добавляет сама.</div>
+  </div>
+  <nav aria-label="Нижнее меню" style="display: flex; justify-content: space-around; align-items: flex-start; height: 82px; padding: 8px 4px 0; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+  <a href="home.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Главная</a>
+  <a href="schedule.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Расписание</a>
+  <a href="residents.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Резиденты</a>
+  <a href="chats.html" aria-current="page" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1E5B4F"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span aria-label="4 непрочитанных" style="position: absolute; top: -4px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B4531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></span>Чат</a>
+  <a href="profile.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Профиль</a>
+  </nav>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'Все' }; }
+  renderVals() {
+    const all = [
+      ['Лидеры клуба ALTO', 'Сания: Напоминаем, сегодня тренинг с Алией Дикомбаевой', '09:54', 1, 'g', 'A'],
+      ['Десятка №4', 'Ерлан: Скинул повестку на воскресенье', '09:40', 2, 'g', 'Д4'],
+      ['Мадина Омарова', 'Давайте созвонимся завтра?', '11:05', 1, 'p', 'МО'],
+      ['Алматы', 'Модератор: Laureate Grand Cafe, 11:00, ждём', '08:30', 0, 'g', 'АЛ'],
+      ['ALTO Book Club', 'Айгуль: Следующая книга Ермека Турсунова', 'пт', 0, 'g', 'BC'],
+      ['Коллаборации', 'Тимур: Ищу партнёра на CRM-внедрение', 'вчера', 0, 'g', 'КО'],
+      ['Поток №7', 'Закреплено: Домашка к первой неделе', 'пн', 0, 'g', 'П7'],
+      ['Ерлан Тулегенов', 'Отлично, до встречи!', 'пт', 0, 'p', 'ЕТ']
+    ];
+    const tab = this.state.tab;
+    const chats = all.filter((c) => tab === 'Все' || (tab === 'Личные' ? c[4] === 'p' : c[4] === 'g')).map((c) => ({
+      name: c[0], last: c[1], time: c[2], unread: c[3], hasUnread: c[3] > 0, ini: /ALTO/.test(c[0]) ? '' : c[5], logo: /ALTO/.test(c[0]), logoSrc: 'data:image/png;base64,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',
+      radius: c[4] === 'p' || /ALTO/.test(c[0]) ? '50%' : '14px',
+      bg: /ALTO/.test(c[0]) ? '#16181D' : c[4] === 'p' ? '#FBEFE3' : '#E3EEEA', fg: c[4] === 'p' ? '#9A5A1C' : '#1E5B4F'
+    }));
+    const tabs = ['Все', 'Группы', 'Личные'].map((label) => {
+      const on = tab === label;
+      return { label, on, bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', border: on ? '#16181D' : '#D9D3C8', pick: () => this.setState({ tab: label }) };
+    });
+    return { tabs, chats };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>

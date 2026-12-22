@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALTO · расписание</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="alto-mark-dark.png">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E5DD;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #16181D,0 30px 80px rgba(0,0,0,.25);background:#F5F2EC;position:relative}
+#app>div{width:100% !important;height:100% !important;overflow-y:auto}
+@media (max-width:500px){body{display:block;background:#F5F2EC}#app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DD}
+*{box-sizing:border-box}
+.sc>*{flex-shrink:0}
+[role=group]{scrollbar-width:none}[role=group]::-webkit-scrollbar{display:none}
+a{color:#1E5B4F;text-decoration:none}a:hover{color:#164339}
+button{font-family:inherit}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 1920px; background: #F5F2EC; font-family: Manrope, sans-serif; color: #16181D; display: flex; flex-direction: column">
+  <div class="sc" style="flex: 1; overflow-y: auto; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 24px">Расписание</h1>
+      <span style="font-size: 14px; font-weight: 700; color: #5D6470">Декабрь 2026</span>
+    </div>
+    <div role="group" aria-label="Город" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 2px">
+      <sc-for list="{{cities}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 14px; font-weight: 700; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #16181D; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #F0B98A">SAVE THE DATE</span>
+      <span style="font-family: Unbounded, sans-serif; font-size: 19px; font-weight: 600">ALTO × ZIMA: Лондон для своих</span>
+      <span style="font-size: 13px; color: #C9CED6">12–14 января 2027. Частные коллекции, ланч с экспертами Sotheby’s, гала-вечер в The Savoy. Программа и условия скоро.</span>
+    </div>
+
+    <div style="font-size: 13px; color: #5D6470; font-weight: 600">{{countText}}</div>
+
+    <sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+      <a href="{{e.href}}" style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; gap: 14px; color: #16181D">
+        <div style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 2px"><span style="font-family: Unbounded, sans-serif; font-size: 20px; font-weight: 700; line-height: 1">{{e.day}}</span><span style="font-size: 12px; color: #5D6470; font-weight: 700">{{e.wd}}</span></div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0">
+          <span style="display: flex; gap: 6px; align-items: center"><span style="font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; background: {{e.tagBg}}; color: {{e.tagFg}}">{{e.type}}</span><span style="font-size: 11px; font-weight: 700; color: #5D6470">{{e.status}}</span></span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">{{e.title}}</span>
+          <span style="font-size: 13px; color: #5D6470; line-height: 1.4">{{e.place}}</span>
+        </div>
+      </a>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="text-align: center; padding: 24px 10px; font-size: 14px; color: #5D6470">В декабре здесь встреч нет. Все события месяца прошли в Алматы и онлайн.</div></sc-if>
+  </div>
+  <nav aria-label="Нижнее меню" style="display: flex; justify-content: space-around; align-items: flex-start; height: 82px; padding: 8px 4px 0; background: #FFFFFF; border-top: 1px solid #E4DFD6; flex-shrink: 0">
+  <a href="home.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Главная</a>
+  <a href="schedule.html" aria-current="page" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1E5B4F"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Расписание</a>
+  <a href="residents.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Резиденты</a>
+  <a href="chats.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span aria-label="4 непрочитанных" style="position: absolute; top: -4px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B4531F; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span></span>Чат</a>
+  <a href="profile.html" style="min-width: 66px; min-height: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5D6470"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Профиль</a>
+  </nav>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { city: 'Все' }; }
+  renderVals() {
+    const T = {
+      art: ['Искусство', '#EAE6F7', '#4B3C8C'],
+      master: ['Мастер-класс', '#FBEFE3', '#9A5A1C'],
+      lecture: ['Лекция', '#E7EEF7', '#2D4E7A'],
+      wellness: ['Wellness', '#E3EEEA', '#1E5B4F'],
+      expert: ['Эксперт', '#E7EEF7', '#2D4E7A'],
+      forum: ['Форум-группа', '#FBEFE3', '#9A5A1C'],
+      book: ['Книжный клуб', '#EAE6F7', '#4B3C8C'],
+      growth: ['Personal Growth', '#E3EEEA', '#1E5B4F'],
+      big: ['Большое событие', '#16181D', '#FFFFFF']
+    };
+    const all = [
+      { day: '2', wd: 'ср', type: 'art', title: 'ALTO ART: открытие ART POINT и выставка Елены Ралиной «Резонанс»', v: { 'Алматы': '17:00 · ART POINT' } },
+      { day: '7', wd: 'пн', type: 'master', title: 'Festive Table Setting: новогодняя сервировка с Айгерим Ашимовой', v: { 'Алматы': '12:00 · Dostyk Hotel, Курмангазы, 36' } },
+      { day: '8', wd: 'вт', type: 'lecture', title: 'Private Talk «О женщинах и не только» с Сергеем Николаевичем', v: { 'Алматы': '16:00–18:00 · ARTE DI CASA, Самал-2, 54' } },
+      { day: '9', wd: 'ср', type: 'wellness', title: 'ALTO Wellness: Tengri Camp with Askhat', v: { 'Алматы': 'утро · Tengri Camp' } },
+      { day: '9', wd: 'ср', type: 'expert', title: 'Нателла Крапивина (BE WOMAN): онлайн-встреча', v: { 'Онлайн': '19:00 · Zoom' } },
+      { day: '10', wd: 'чт', type: 'master', title: 'Christmas Atelier: рождественские венки', v: { 'Алматы': '16:00 · Natali Decor · 30 000 ₸' } },
+      { day: '15', wd: 'вт', type: 'forum', title: 'Личная стратегия лидера: лаборатория с Элиной Оруджевой и Кириллом Красновым', v: { 'Онлайн': '11:00–14:30 · Zoom' } },
+      { day: '18', wd: 'пт', type: 'book', title: 'Book Club: поэзия и «Щегол» Донны Тартт', v: { 'Алматы': '12:00 · Rixos Almaty' } },
+      { day: '21', wd: 'пн', type: 'growth', title: 'Тренинг Алии Дикомбаевой «Итоги 2026. Стратегия 2027»', v: { 'Алматы': '11:00–14:00 · Laureate Grand Cafe' }, href: 'event.html', today: true },
+      { day: '22', wd: 'вт', type: 'big', title: 'New Year Party «ALTER EGO»', v: { 'Алматы': '18:00 · Maison Noir, Карамысова, 54/2 · 100 000 ₸' } }
+    ];
+    const city = this.state.city;
+    const events = all.filter((e) => city === 'Все' || e.v[city]).map((e) => {
+      const t = T[e.type];
+      const keys = Object.keys(e.v);
+      const place = city === 'Все' ? keys[0] + ', ' + e.v[keys[0]] : e.v[city];
+      const past = Number(e.day) < 21;
+      return { day: e.day, wd: e.wd, title: e.title, type: t[0], tagBg: t[1], tagFg: t[2], place, href: e.href || 'event.html',
+        op: past ? '0.6' : '1', status: e.today ? 'сегодня' : (past ? 'прошло' : '') };
+    });
+    const cities = ['Все', 'Алматы', 'Астана', 'Дубай'].map((label) => {
+      const on = city === label;
+      return { label, on, bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', border: on ? '#16181D' : '#D9D3C8', pick: () => this.setState({ city: label }) };
+    });
+    const n = events.length;
+    const word = n === 1 ? 'событие' : (n >= 2 && n <= 4 ? 'события' : 'событий');
+    return { cities, events, empty: n === 0, countText: n + ' ' + word + ' в декабре · из чата клуба' };
+  }
+}
+</script>
+<script src="alto.js"></script>
+</body>
+</html>
