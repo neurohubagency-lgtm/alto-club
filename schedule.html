@@ -43,8 +43,8 @@ button{font-family:inherit}
 
     <div style="background: #16181D; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
       <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #F0B98A">SAVE THE DATE</span>
-      <span style="font-family: Unbounded, sans-serif; font-size: 19px; font-weight: 600">ALTO × ZIMA: Лондон для своих</span>
-      <span style="font-size: 13px; color: #C9CED6">12–14 января 2027. Частные коллекции, ланч с экспертами Sotheby’s, гала-вечер в The Savoy. Программа и условия скоро.</span>
+      <span style="font-family: Unbounded, sans-serif; font-size: 19px; font-weight: 600">ALTO | LONDON 2027</span>
+      <span style="font-size: 13px; color: #C9CED6">11–14 января 2027. Bloomberg, Zaha Hadid Architects, London Business School, Фаберже, National Gallery до открытия, ужин с Евгением Чичваркиным, гала-вечер в The Savoy.</span>
     </div>
 
     <div style="font-size: 13px; color: #5D6470; font-weight: 600">{{countText}}</div>
@@ -94,15 +94,16 @@ class Component extends DCLogic {
       { day: '10', wd: 'чт', type: 'master', title: 'Christmas Atelier: рождественские венки', v: { 'Алматы': '16:00 · Natali Decor · 30 000 ₸' } },
       { day: '15', wd: 'вт', type: 'forum', title: 'Личная стратегия лидера: лаборатория с Элиной Оруджевой и Кириллом Красновым', v: { 'Онлайн': '11:00–14:30 · Zoom' } },
       { day: '18', wd: 'пт', type: 'book', title: 'Book Club: поэзия и «Щегол» Донны Тартт', v: { 'Алматы': '12:00 · Rixos Almaty' } },
-      { day: '21', wd: 'пн', type: 'growth', title: 'Тренинг Алии Дикомбаевой «Итоги 2026. Стратегия 2027»', v: { 'Алматы': '11:00–14:00 · Laureate Grand Cafe' }, href: 'event.html', today: true },
-      { day: '22', wd: 'вт', type: 'big', title: 'New Year Party «ALTER EGO»', v: { 'Алматы': '18:00 · Maison Noir, Карамысова, 54/2 · 100 000 ₸' } }
+      { day: '21', wd: 'пн', type: 'growth', title: 'Тренинг Алии Дикомбаевой «Итоги 2026. Стратегия 2027»', v: { 'Алматы': '11:00–14:00 · Laureate Grand Cafe' }, href: 'event.html' },
+      { day: '22', wd: 'вт', type: 'big', title: 'ALTO NEW YEAR 2027 | ALTER EGO', v: { 'Алматы': '18:00 · Maison Noir, Карамысова, 54/2' } },
+      { day: '25', wd: 'пт', type: 'big', title: 'Senior Club: новогодний праздник «Мы это сделали!»', v: { 'Алматы': '11:00–14:00 · Laureate Karaoke Hall, Богенбай батыра, 85 · дресс-код нарядный' } }
     ];
     const city = this.state.city;
     const events = all.filter((e) => city === 'Все' || e.v[city]).map((e) => {
       const t = T[e.type];
       const keys = Object.keys(e.v);
       const place = city === 'Все' ? keys[0] + ', ' + e.v[keys[0]] : e.v[city];
-      const past = Number(e.day) < 21;
+      const past = Number(e.day) < 23;
       return { day: e.day, wd: e.wd, title: e.title, type: t[0], tagBg: t[1], tagFg: t[2], place, href: e.href || 'event.html',
         op: past ? '0.6' : '1', status: e.today ? 'сегодня' : (past ? 'прошло' : '') };
     });
